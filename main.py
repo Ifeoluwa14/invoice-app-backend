@@ -10,6 +10,7 @@ import random
 import string
 from dotenv import load_dotenv
 import os
+from fastapi import Response
 
 load_dotenv()
 from database import engine, get_db, Base
@@ -30,7 +31,7 @@ app = FastAPI()
 # to actually talk to this backend. Without this, browsers block the requests.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["http://127.0.0.1:5500"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -44,7 +45,7 @@ SECRET_KEY = "change-this-to-something-random-and-secret"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 days
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/log in")
 
 
 # =============================================
@@ -97,7 +98,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
 
 # =============================================
 #  AUTH ROUTES
-# =============================================
+# ============================================= 
 
 @app.post("/auth/register", response_model=schemas.UserOut)
 def register(user_data: schemas.UserCreate, db: Session = Depends(get_db)):
